@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise for Ayesha 🎂</title>
+<style>
+body{
+  margin:0;
+  text-align:center;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  overflow:hidden;
+  color:white;
+}
+.container{margin-top:20%;}
+.box,.cake,.cutBtn,.message{display:none;}
+.box{
+  display:inline-block;
+  padding:25px 40px;
+  background:white;
+  color:#ff4d6d;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:22px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+  100%{transform:scale(1);}
+}
+.cake{
+  font-size:130px;
+  cursor:pointer;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+}
+.cutBtn{
+  padding:12px 25px;
+  font-size:18px;
+  background:#ff4d6d;
+  color:white;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  margin-top:20px;
+}
+.message{
+  font-size:35px;
+  width:80%;
+  margin:auto;
+  margin-top:15%;
+}
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- Soft Nasheed Style Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/02/audio_5b0bdf7d3a.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Applause Sound -->
+<audio id="cutSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f1f1bdb6c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <div class="box" onclick="openBox()">🎁 Click for Surprise</div>
+  <div class="cake" onclick="showCut()">🎂</div>
+  <br>
+  <button class="cutBtn" onclick="cutCake()">Cut the Cake 🎉</button>
+  <div class="message" id="typedText"></div>
+</div>
+
+<script>
+function openBox(){
+  document.querySelector('.box').style.display='none';
+  document.querySelector('.cake').style.display='block';
+  document.getElementById("bgMusic").play();
+}
+
+function showCut(){
+  document.querySelector('.cutBtn').style.display='inline-block';
+}
+
+function cutCake(){
+  document.querySelector('.cake').style.display='none';
+  document.querySelector('.cutBtn').style.display='none';
+  document.getElementById("cutSound").play();
+  typeMessage();
+  startFireworks();
+}
+
+function typeMessage(){
+  let text="🎉 Happy Birthday Ayesha 🎉\nMay Allah bless you with happiness, success and beautiful moments in life ✨";
+  let i=0;
+  let speed=50;
+  function typing(){
+    if(i<text.length){
+      document.getElementById("typedText").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }
+  }
+  typing();
+}
+
+/* Fireworks */
+var canvas=document.getElementById("fireworks");
+var ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function random(min,max){return Math.random()*(max-min)+min;}
+
+function createFirework(){
+  var x=random(0,canvas.width);
+  var y=random(0,canvas.height/2);
+  for(let i=0;i<30;i++){
+    let angle=Math.random()*2*Math.PI;
+    let speed=random(2,6);
+    let dx=Math.cos(angle)*speed;
+    let dy=Math.sin(angle)*speed;
+    let life=100;
+    let color="hsl("+Math.random()*360+",100%,50%)";
+    fireworks.push({x,y,dx,dy,life,color});
+  }
+}
+
+var fireworks=[];
+function startFireworks(){
+  setInterval(createFirework,800);
+  animate();
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+  ctx.fillStyle="rgba(0,0,0,0.1)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  fireworks.forEach((p,index)=>{
+    p.x+=p.dx;
+    p.y+=p.dy;
+    p.life--;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,3,0,2*Math.PI);
+    ctx.fillStyle=p.color;
+    ctx.fill();
+    if(p.life<=0)fireworks.splice(index,1);
+  });
+}
+</script>
+
+</body>
+</html>
